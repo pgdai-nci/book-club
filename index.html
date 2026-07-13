@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading, with a deadline. — Find Your Cohort</title>
+<meta name="description" content="A six-week library book club, curated by a real librarian. Three streams. No cliques, no correct opinion.">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Reading, with a deadline. — The Library Book Club">
+<meta property="og:description" content="A six-week library book club, curated by a real librarian. Show up Wednesday, read what you can, talk it out over a drink.">
+<meta property="og:type" content="website">
+<!-- og:image placeholder: 1200x630 image goes here -->
+<!-- <meta property="og:image" content="og-image.jpg"> -->
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Reading, with a deadline. — The Library Book Club">
+<meta name="twitter:description" content="A six-week library book club, curated by a real librarian. Show up Wednesday, read what you can, talk it out over a drink.">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #020a18;
+    --bg-grad: linear-gradient(170deg, #020a18, #041028 40%, #06142e 70%, #020a18);
+    --surface: rgba(8,24,56,0.85);
+    --surface-solid: #071733;
+    --border: rgba(0,170,255,0.12);
+    --text: #d0e0f0;
+    --text-bright: #e8f0ff;
+    --text-dim: #6888aa;
+    --neon: #00aaff;
+    --cyan: #00e5ff;
+    --green: #00ff88;
+    --amber: #ffaa00;
+    --amber-soft: rgba(255,170,0,0.14);
+    --accent: var(--amber);
+    --radius: 14px;
+    --font-display: 'Lora', Georgia, serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  html.light {
+    color-scheme: light;
+    --bg: #faf6ef;
+    --bg-grad: linear-gradient(170deg, #faf6ef, #f3ecdf 40%, #efe4cf 70%, #faf6ef);
+    --surface: rgba(255,255,255,0.82);
+    --surface-solid: #ffffff;
+    --border: rgba(120,80,20,0.14);
+    --text: #35281a;
+    --text-bright: #1c140b;
+    --text-dim: #7a6a52;
+    --neon: #b5651d;
+    --cyan: #8a5a2b;
+    --green: #4f7a3f;
+    --amber: #b5651d;
+    --amber-soft: rgba(181,101,29,0.12);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg-grad);
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    position: relative;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* Background texture: grid + orbs, outside the content column */
+  .bg-grid {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+  }
+  html.light .bg-grid { opacity: 0.5; }
+
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .orb-1 {
+    width: 420px; height: 420px;
+    background: var(--amber);
+    top: -10%; left: -8%;
+    animation: orbit1 32s ease-in-out infinite;
+  }
+  .orb-2 {
+    width: 380px; height: 380px;
+    background: var(--neon);
+    bottom: -12%; right: -10%;
+    animation: orbit2 40s ease-in-out infinite;
+  }
+  @keyframes orbit1 {
+    0%, 100% { transform: translate(0,0); }
+    50% { transform: translate(60px, 80px); }
+  }
+  @keyframes orbit2 {
+    0%, 100% { transform: translate(0,0); }
+    50% { transform: translate(-70px, -50px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .orb { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--text-bright);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: 0.2px;
+  }
+  .brand-mark { color: var(--amber); }
+
+  .theme-toggle {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-bright);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .theme-toggle:hover { background: var(--amber-soft); transform: scale(1.05); }
+  .theme-toggle:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+  /* Page-edge divider (signature element) */
+  .page-edge {
+    height: 40px;
+    max-width: 880px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .page-edge svg { width: 100%; height: 100%; display: block; }
+
+  /* Hero */
+  .hero {
+    padding: 88px 0 64px;
+    text-align: center;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--amber);
+    font-weight: 600;
+    margin-bottom: 18px;
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--amber-soft);
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.4rem, 5.5vw, 3.6rem);
+    line-height: 1.12;
+    color: var(--text-bright);
+    margin: 0 0 20px;
+    letter-spacing: -0.01em;
+  }
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--text-dim);
+    max-width: 560px;
+    margin: 0 auto 34px;
+  }
+  .cta-primary {
+    display: inline-block;
+    background: var(--amber);
+    color: #071733;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 15px 32px;
+    border-radius: 999px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: 0 0 0 rgba(255,170,0,0);
+  }
+  .cta-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -8px rgba(255,170,0,0.5); }
+  .cta-primary:focus-visible { outline: 2px solid var(--text-bright); outline-offset: 3px; }
+
+  /* Section shared */
+  section { padding: 56px 0; }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    color: var(--text-bright);
+    margin: 0 0 36px;
+    text-align: center;
+  }
+
+  /* Three reasons */
+  .reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .reason-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px 22px;
+  }
+  .reason-num {
+    font-family: var(--font-display);
+    font-style: italic;
+    color: var(--amber);
+    font-size: 1.6rem;
+    display: block;
+    margin-bottom: 10px;
+  }
+  .reason-card p { margin: 0; color: var(--text); font-size: 0.98rem; }
+
+  /* Sample experience */
+  .sample-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--amber);
+    border-radius: var(--radius);
+    padding: 34px 32px;
+  }
+  .sample-block .time {
+    font-family: var(--font-display);
+    font-style: italic;
+    color: var(--amber);
+    font-size: 1.1rem;
+    display: block;
+    margin-bottom: 12px;
+  }
+  .sample-block p { margin: 0; font-size: 1.05rem; color: var(--text-bright); }
+
+  /* Social proof */
+  .proof-grid {
+    display: grid;
+    gap: 16px;
+  }
+  .proof-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 26px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .proof-mark {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    color: var(--amber);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .proof-card p { margin: 0; font-style: italic; color: var(--text); }
+  .proof-card cite { display: block; margin-top: 8px; font-style: normal; font-size: 0.85rem; color: var(--text-dim); }
+
+  /* FAQ */
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+  }
+  .faq-item:first-child { border-top: 1px solid var(--border); }
+  .faq-q {
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 20px 4px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 1.02rem;
+    color: var(--text-bright);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .faq-q:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  .faq-icon { color: var(--amber); font-size: 1.2rem; transition: transform 0.2s ease; flex-shrink: 0; }
+  .faq-item[data-open="true"] .faq-icon { transform: rotate(45deg); }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.25s ease, padding 0.25s ease;
+    color: var(--text-dim);
+    padding: 0 4px;
+  }
+  .faq-item[data-open="true"] .faq-a {
+    max-height: 200px;
+    padding: 0 4px 20px;
+  }
+
+  /* Qualifier */
+  .qualifier-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 44px 36px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .qualifier-intro { text-align: center; margin-bottom: 32px; }
+  .qualifier-intro .section-title { margin-bottom: 10px; }
+  .qualifier-intro p { color: var(--text-dim); margin: 0; }
+
+  .progress-track {
+    height: 6px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+  html.light .progress-track { background: rgba(0,0,0,0.06); }
+  .progress-fill {
+    height: 100%;
+    background: var(--amber);
+    width: 20%;
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+
+  .q-panel { display: none; }
+  .q-panel.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .q-label { font-size: 0.85rem; color: var(--amber); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 10px; }
+  .q-text { font-family: var(--font-display); font-size: 1.35rem; color: var(--text-bright); margin: 0 0 24px; }
+
+  .q-options { display: grid; gap: 12px; }
+  .q-option {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    text-align: left;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 0.98rem;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  html.light .q-option { background: rgba(0,0,0,0.015); }
+  .q-option:hover { border-color: var(--amber); background: var(--amber-soft); }
+  .q-option:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  .q-option.selected { border-color: var(--amber); background: var(--amber-soft); color: var(--text-bright); }
+
+  .q-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 28px;
+  }
+  .btn-ghost {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    padding: 11px 20px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+  }
+  .btn-ghost:hover { color: var(--text-bright); border-color: var(--text-dim); }
+  .btn-ghost:disabled { opacity: 0.35; cursor: not-allowed; }
+  .btn-ghost:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+  /* Result */
+  .result-panel { display: none; text-align: center; }
+  .result-panel.active { display: block; animation: fadeIn 0.4s ease; }
+  .result-tag {
+    display: inline-block;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--amber);
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .result-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    color: var(--text-bright);
+    margin: 0 0 16px;
+  }
+  .result-copy {
+    color: var(--text);
+    max-width: 520px;
+    margin: 0 auto 28px;
+    font-size: 1.02rem;
+  }
+  .result-price {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    color: var(--amber);
+    margin-bottom: 24px;
+  }
+  .result-cta {
+    display: inline-block;
+    background: var(--amber);
+    color: #071733;
+    font-weight: 700;
+    padding: 14px 30px;
+    border-radius: 999px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-right: 12px;
+  }
+  .result-cta:focus-visible { outline: 2px solid var(--text-bright); outline-offset: 3px; }
+  .result-retake {
+    display: inline-block;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    padding: 14px 24px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+  }
+  .result-retake:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 0 50px;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 0.9rem;
+  }
+  footer .brand { justify-content: center; margin-bottom: 10px; }
+
+  @media (max-width: 700px) {
+    .reasons-grid { grid-template-columns: 1fr; }
+    .hero { padding: 56px 0 44px; }
+    .qualifier-section { padding: 30px 20px; }
+    .sample-block { padding: 26px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<script>
+  // Apply saved theme before first paint
+  (function() {
+    var saved = localStorage.getItem('theme');
+    if (saved === 'light') document.documentElement.classList.add('light');
+  })();
+</script>
+
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="orb orb-1" aria-hidden="true"></div>
+<div class="orb orb-2" aria-hidden="true"></div>
+
+<header>
+  <div class="header-inner">
+    <div class="brand"><span class="brand-mark">📖</span> The Wednesday Club</div>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme">
+      <span id="themeIcon">☀️</span>
+    </button>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="eyebrow">A six-week library programme</span>
+    <h1>Reading, with a deadline.</h1>
+    <p class="hero-sub">A book club curated by a real librarian. Show up Wednesday evening, read what you can, and talk it out over a drink in the foyer after.</p>
+    <a href="#qualifier" class="cta-primary">Find your cohort</a>
+  </section>
+
+  <div class="page-edge" aria-hidden="true">
+    <svg viewBox="0 0 880 40" preserveAspectRatio="none">
+      <path d="M0,20 Q220,40 440,20 T880,20" fill="none" stroke="var(--border)" stroke-width="1.5"/>
+    </svg>
+  </div>
+
+  <!-- THREE REASONS -->
+  <section>
+    <h2 class="section-title">This is for you if&hellip;</h2>
+    <div class="reasons-grid">
+      <div class="reason-card">
+        <span class="reason-num">01</span>
+        <p>You already read on your own — you just lose momentum without a deadline.</p>
+      </div>
+      <div class="reason-card">
+        <span class="reason-num">02</span>
+        <p>You don't want a clique. You want a room where "I only got to page 40" is totally normal.</p>
+      </div>
+      <div class="reason-card">
+        <span class="reason-num">03</span>
+        <p>Six weeks, one evening a week, one drink after. Not a lifestyle commitment.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAMPLE EXPERIENCE -->
+  <section>
+    <h2 class="section-title">What it actually looks like</h2>
+    <div class="sample-block">
+      <span class="time">Wednesday, 7pm</span>
+      <p>Twelve of you, one librarian, one book everyone's read at least some of. An hour of discussion &mdash; no test, no correct opinion &mdash; then straight to the foyer for a drink and twenty more minutes of talking about it anyway.</p>
+    </div>
+  </section>
+
+  <!-- SOCIAL PROOF -->
+  <section>
+    <h2 class="section-title">You're not the only one wondering</h2>
+    <div class="proof-grid">
+      <div class="proof-card">
+        <span class="proof-mark">&ldquo;</span>
+        <p>Is it rude to go to book club if you didn't finish the book?<cite>A question readers everywhere ask themselves. Here, the answer is no.</cite></p>
+      </div>
+      <div class="proof-card">
+        <span class="proof-mark">&ldquo;</span>
+        <p>Book groups can get a bit cliquey.<cite>Not this one &mdash; small groups, rotating seating, librarian-facilitated.</cite></p>
+      </div>
+      <div class="proof-card">
+        <span class="proof-mark">&ldquo;</span>
+        <p>Joining gave me accountability for reading &mdash; I get distracted without a deadline to look forward to.<cite>The exact reason most people say they'd join a club like this.</cite></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section>
+    <h2 class="section-title">Before you ask</h2>
+    <div id="faqList">
+      <div class="faq-item" data-open="false">
+        <button class="faq-q" aria-expanded="false">What if I don't finish the book?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Come anyway. Half the room won't have either.</p></div>
+      </div>
+      <div class="faq-item" data-open="false">
+        <button class="faq-q" aria-expanded="false">What if I've never done a book club before?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Good &mdash; this one's built for exactly that.</p></div>
+      </div>
+      <div class="faq-item" data-open="false">
+        <button class="faq-q" aria-expanded="false">Can I just try one session?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>The cohort runs six weeks because that's what builds a group that actually talks. But your first Wednesday is a no-pressure taster.</p></div>
+      </div>
+      <div class="faq-item" data-open="false">
+        <button class="faq-q" aria-expanded="false">Is this for serious literary readers only?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>No. There are three streams &mdash; one of them is built for people easing back in.</p></div>
+      </div>
+      <div class="faq-item" data-open="false">
+        <button class="faq-q" aria-expanded="false">What's included in the price?<span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Six sessions, a librarian-curated reading list, and a drink in the foyer after every meeting.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUALIFIER -->
+  <section id="qualifier">
+    <div class="qualifier-section">
+      <div class="qualifier-intro">
+        <h2 class="section-title">Find your cohort</h2>
+        <p>Five quick questions. One recommendation.</p>
+      </div>
+
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+      <form id="qualifierForm">
+        <!-- Q1 -->
+        <div class="q-panel active" data-q="1">
+          <div class="q-label">Question 1 of 5</div>
+          <p class="q-text">When did you last finish a book you loved?</p>
+          <div class="q-options" data-question="1">
+            <button type="button" class="q-option" data-value="A">Within the last month</button>
+            <button type="button" class="q-option" data-value="B">A few months ago</button>
+            <button type="button" class="q-option" data-value="C">Over a year ago</button>
+            <button type="button" class="q-option" data-value="D">Honestly, years</button>
+          </div>
+          <div class="q-nav"><button type="button" class="btn-ghost" data-prev disabled>Back</button><span></span></div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="q-panel" data-q="2">
+          <div class="q-label">Question 2 of 5</div>
+          <p class="q-text">What pulls you away from reading most?</p>
+          <div class="q-options" data-question="2">
+            <button type="button" class="q-option" data-value="A">Nothing much &mdash; I just want company while I do it</button>
+            <button type="button" class="q-option" data-value="B">Life gets busy and it slips</button>
+            <button type="button" class="q-option" data-value="C">I start books and don't finish them</button>
+            <button type="button" class="q-option" data-value="D">I've fallen out of the habit entirely</button>
+          </div>
+          <div class="q-nav"><button type="button" class="btn-ghost" data-prev>Back</button><span></span></div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="q-panel" data-q="3">
+          <div class="q-label">Question 3 of 5</div>
+          <p class="q-text">What's your ideal book club conversation?</p>
+          <div class="q-options" data-question="3">
+            <button type="button" class="q-option" data-value="A">Deep dive &mdash; themes, craft, what the author was doing</button>
+            <button type="button" class="q-option" data-value="B">Casual chat &mdash; did we like it, what surprised us</button>
+            <button type="button" class="q-option" data-value="C">Anything, honestly, as long as no one quizzes me</button>
+            <button type="button" class="q-option" data-value="D">I just want a reason to pick up a book again</button>
+          </div>
+          <div class="q-nav"><button type="button" class="btn-ghost" data-prev>Back</button><span></span></div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="q-panel" data-q="4">
+          <div class="q-label">Question 4 of 5</div>
+          <p class="q-text">How do you feel about not finishing the assigned book?</p>
+          <div class="q-options" data-question="4">
+            <button type="button" class="q-option" data-value="A">I'll finish it, don't worry about me</button>
+            <button type="button" class="q-option" data-value="B">I'll get most of the way</button>
+            <button type="button" class="q-option" data-value="C">I might only get partway and that's OK</button>
+            <button type="button" class="q-option" data-value="D">I might not start until the night before &mdash; and that's still OK</button>
+          </div>
+          <div class="q-nav"><button type="button" class="btn-ghost" data-prev>Back</button><span></span></div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="q-panel" data-q="5">
+          <div class="q-label">Question 5 of 5</div>
+          <p class="q-text">What are you really hoping to get out of this?</p>
+          <div class="q-options" data-question="5">
+            <button type="button" class="q-option" data-value="A">A sharper, more challenging reading life</button>
+            <button type="button" class="q-option" data-value="B">A regular social evening built around something I enjoy</button>
+            <button type="button" class="q-option" data-value="C">A judgment-free space to talk about books</button>
+            <button type="button" class="q-option" data-value="D">A reason to become a reader again</button>
+          </div>
+          <div class="q-nav"><button type="button" class="btn-ghost" data-prev>Back</button><span></span></div>
+        </div>
+      </form>
+
+      <!-- RESULTS -->
+      <div class="result-panel" data-result="1">
+        <span class="result-tag">Your cohort</span>
+        <h3 class="result-title">The Deep Read</h3>
+        <p class="result-copy">You want to be challenged. Literary fiction and one ambitious non-fiction title per cohort, meatier discussion, the closest thing here to a traditional lit-club feel &mdash; still with zero pressure to have "the right answer."</p>
+        <div class="result-price">&euro;120 &middot; six sessions</div>
+        <a href="#" class="result-cta">Reserve your Deep Read seat</a>
+        <button type="button" class="result-retake" data-retake>Retake quiz</button>
+      </div>
+
+      <div class="result-panel" data-result="2">
+        <span class="result-tag">Your cohort</span>
+        <h3 class="result-title">Social Reads</h3>
+        <p class="result-copy">The middle ground: accessible, buzzy, broadly-appealing titles &mdash; the kind of book that gets opinions flowing fast &mdash; built around the evening and the drink after as much as the book itself.</p>
+        <div class="result-price">&euro;90 &middot; six sessions</div>
+        <a href="#" class="result-cta">Reserve your Social Reads seat</a>
+        <button type="button" class="result-retake" data-retake>Retake quiz</button>
+      </div>
+
+      <div class="result-panel" data-result="3">
+        <span class="result-tag">Your cohort</span>
+        <h3 class="result-title">Second Chapter</h3>
+        <p class="result-copy">For readers easing back in. Shorter books, generous pacing, and an explicit no-pressure-to-finish policy. Framed as a comeback, not a catch-up.</p>
+        <div class="result-price">&euro;60 &middot; six sessions</div>
+        <a href="#" class="result-cta">Reserve your Second Chapter seat</a>
+        <button type="button" class="result-retake" data-retake>Retake quiz</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="brand"><span class="brand-mark">📖</span> The Wednesday Club</div>
+  <div class="wrap">A programme of your local public library &middot; Six weeks &middot; Wednesday evenings &middot; A drink included</div>
+</footer>
+
+<script>
+(function() {
+  // Theme toggle
+  var root = document.documentElement;
+  var toggle = document.getElementById('themeToggle');
+  var icon = document.getElementById('themeIcon');
+  function syncIcon() {
+    icon.textContent = root.classList.contains('light') ? '🌙' : '☀️';
+  }
+  syncIcon();
+  toggle.addEventListener('click', function() {
+    root.classList.toggle('light');
+    localStorage.setItem('theme', root.classList.contains('light') ? 'light' : 'dark');
+    syncIcon();
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(function(item) {
+    var btn = item.querySelector('.faq-q');
+    btn.addEventListener('click', function() {
+      var isOpen = item.getAttribute('data-open') === 'true';
+      document.querySelectorAll('.faq-item').forEach(function(i) {
+        i.setAttribute('data-open', 'false');
+        i.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.setAttribute('data-open', 'true');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  // Qualifier logic
+  var answers = {};
+  var currentQ = 1;
+  var totalQ = 5;
+  var panels = document.querySelectorAll('.q-panel');
+  var progressFill = document.getElementById('progressFill');
+  var form = document.getElementById('qualifierForm');
+
+  function showPanel(n) {
+    panels.forEach(function(p) {
+      p.classList.toggle('active', parseInt(p.dataset.q) === n);
+    });
+    progressFill.style.width = (n / totalQ * 100) + '%';
+  }
+
+  function goNext() {
+    if (currentQ < totalQ) {
+      currentQ++;
+      showPanel(currentQ);
+    } else {
+      showResult();
+    }
+  }
+
+  function goPrev() {
+    if (currentQ > 1) {
+      currentQ--;
+      showPanel(currentQ);
+    }
+  }
+
+  document.querySelectorAll('.q-options').forEach(function(group) {
+    var qNum = group.dataset.question;
+    group.querySelectorAll('.q-option').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        group.querySelectorAll('.q-option').forEach(function(b) { b.classList.remove('selected'); });
+        btn.classList.add('selected');
+        answers[qNum] = btn.dataset.value;
+        setTimeout(goNext, 220);
+      });
+    });
+  });
+
+  document.querySelectorAll('[data-prev]').forEach(function(btn) {
+    btn.addEventListener('click', goPrev);
+  });
+
+  function showResult() {
+    var counts = { A: 0, B: 0, C: 0, D: 0 };
+    Object.values(answers).forEach(function(v) { counts[v]++; });
+
+    var max = Math.max(counts.A, counts.B, counts.C, counts.D);
+    var winner;
+    // ties default to the "warmer" stream: D > C > B > A
+    if (counts.D === max) winner = 'D';
+    else if (counts.C === max) winner = 'C';
+    else if (counts.B === max) winner = 'B';
+    else winner = 'A';
+
+    var streamMap = { A: 1, B: 2, C: 2, D: 3 };
+    var resultId = streamMap[winner];
+
+    form.style.display = 'none';
+    document.getElementById('progressFill').parentElement.style.display = 'none';
+    document.querySelectorAll('.result-panel').forEach(function(panel) {
+      panel.classList.toggle('active', panel.dataset.result === String(resultId));
+    });
+  }
+
+  document.querySelectorAll('[data-retake]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      answers = {};
+      currentQ = 1;
+      document.querySelectorAll('.q-option').forEach(function(b) { b.classList.remove('selected'); });
+      document.querySelectorAll('.result-panel').forEach(function(p) { p.classList.remove('active'); });
+      form.style.display = 'block';
+      document.getElementById('progressFill').parentElement.style.display = 'block';
+      showPanel(1);
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
